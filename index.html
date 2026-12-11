@@ -94,6 +94,7 @@
   #contato { padding: 30px max(30px, calc((100% - 1100px) / 2)); display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
   .foto-cta { width: 100%; aspect-ratio: 9/14; object-fit: cover; object-position: 50% 60%; border-radius: 200px 200px 4px 4px; background: #e2d8d3; }
   .email-linha { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+  #contato h2 em { color: var(--rose); }
   #email { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 4vw, 2.6rem); font-style: italic; }
   .copiar { min-width: 9.5rem; border: 1px solid rgba(68,16,21,.3); background: transparent; color: var(--vinho); font: 400 .65rem 'Inter', sans-serif; letter-spacing: .2em; text-transform: uppercase; padding: .5rem 1rem; border-radius: 999px; cursor: pointer; opacity: .75; transition: background .3s, color .3s, border-color .3s, opacity .3s; }
   @media (hover: hover) { .copiar:hover { opacity: 1; border-color: var(--vinho); } }
@@ -188,7 +189,7 @@
   <img class="foto-cta" src="foto-contato.jpeg" alt="Victória Oliveira">
   <div>
     <div class="rotulo" data-en="Contact">Contato</div>
-    <h2 data-en="Shall we create together?">Vamos criar juntos?</h2>
+    <h2 data-html data-en="Shall we create &lt;em&gt;together&lt;/em&gt;?">Vamos criar <em>juntos</em>?</h2>
     <div class="email-linha"><span id="email">contato@victoria-oliveira.com</span><button class="copiar" type="button" data-en="Copy">Copiar</button></div>
   </div>
 </section>
@@ -212,8 +213,10 @@
   const aplicarIdioma = () => {
     document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
     document.querySelectorAll("[data-en]").forEach(el => {
-      if (!el.dataset.pt) el.dataset.pt = el.textContent;
-      el.textContent = lang === "en" ? el.dataset.en : el.dataset.pt;
+      // Elements marked data-html keep their inline markup (e.g. <em>) when switching language
+      const prop = "html" in el.dataset ? "innerHTML" : "textContent";
+      if (!el.dataset.pt) el.dataset.pt = el[prop];
+      el[prop] = lang === "en" ? el.dataset.en : el.dataset.pt;
     });
     document.querySelectorAll(".idioma button").forEach(b => b.classList.toggle("ativo", b.dataset.lang === lang));
     document.getElementById("email").textContent = email();
