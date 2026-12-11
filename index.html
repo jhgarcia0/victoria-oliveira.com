@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio UGC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vinho: #441015;
+    --rose: #C39583;
+    --branco: #F6F4F3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; font-weight: 300; background: var(--branco); color: var(--vinho); line-height: 1.7; }
+  h1, h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Cabeçalho */
+  header { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: flex-end; gap: 2rem; padding: 1.4rem 6vw; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--vinho); font-weight: 400; transition: color .3s; }
+  header.claro { color: var(--branco); }
+  header a { text-shadow: 0 2px 8px rgba(68,16,21,.25); transition: color .3s; }
+  header a:hover { color: #8a3a40; }
+  header.claro a:hover { color: #fff; }
+  .idioma { display: flex; align-items: center; gap: .45rem; border-left: 1px solid currentColor; padding-left: 1.2rem; }
+  .idioma button { width: 14px; height: 14px; padding: 0; border: 0; border-radius: 50%; overflow: hidden; background: none; cursor: pointer; opacity: .35; filter: saturate(.6); transition: opacity .3s, filter .3s; }
+  .idioma button svg { display: block; width: 100%; height: 100%; }
+  .idioma button:hover { opacity: .75; }
+  .idioma button.ativo { opacity: 1; filter: none; cursor: default; }
+
+  section { padding: 7rem 6vw; }
+  .rotulo { font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--rose); margin-bottom: 1rem; }
+  h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: 2rem; }
+
+  /* Capa */
+  #capa { position: relative; padding: 0; min-height: 100vh; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: radial-gradient(ellipse at 55% 45%, #94887f 0%, #7d7168 60%, #6c6159 100%); }
+  /* A foto cobre a altura toda, mas as laterais se dissolvem no fundo da mesma cor: parece menor sem perder escala */
+  .foto { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; width: auto; max-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); }
+  #capa::after { content: ''; position: absolute; inset: auto 0 0 0; height: 15%; background: linear-gradient(transparent, rgba(68,16,21,.25)); pointer-events: none; }
+  #capa h1, #capa p { position: relative; z-index: 1; }
+  #capa h1 { font-size: clamp(2.6rem, 6vw, 5.5rem); line-height: 1; color: var(--branco); padding-left: 6vw; }
+  #capa h1 em { color: var(--vinho); }
+  #capa p { justify-self: end; text-align: right; padding-right: 6vw; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.6rem, 3.2vw, 2.8rem); line-height: 1.1; color: var(--vinho); }
+  #capa p small { display: block; margin-top: .8rem; font-family: 'Inter', sans-serif; font-style: normal; font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--branco); }
+
+  /* Sobre */
+  /* Seção ocupa a tela toda (a sombra de separação vai de ponta a ponta); o conteúdo fica limitado a 1100px pelo padding */
+  #sobre { padding-left: max(6vw, calc((100% - 1100px) / 2)); padding-right: max(6vw, calc((100% - 1100px) / 2)); }
+  @media (min-width: 900px) { #sobre h2 { white-space: nowrap; } }
+  #sobre p + p { margin-top: 1rem; }
+
+  /* Vídeos */
+  #videos { background: #EDE7E4; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
+  .player { position: relative; aspect-ratio: 9/16; border-radius: 6px; overflow: hidden; background: var(--vinho); cursor: pointer; }
+  .player video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .player .vazio { position: absolute; inset: 0; display: grid; place-items: center; color: var(--rose); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
+  .controles { position: absolute; inset: auto 0 0 0; padding: 1rem; display: flex; align-items: center; gap: .8rem; background: linear-gradient(transparent, rgba(68,16,21,.6)); transition: opacity .4s; }
+  .player.inativo .controles { opacity: 0; }
+  .btn { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--branco); color: var(--vinho); cursor: pointer; display: grid; place-items: center; flex-shrink: 0; }
+  .barra { flex: 1; height: 2px; background: rgba(255,255,255,.3); cursor: pointer; }
+  .barra span { display: block; height: 100%; width: 0; background: var(--rose); }
+
+  /* Contato */
+  #contato { padding: 30px max(30px, calc((100% - 1100px) / 2)); display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .foto-cta { width: 100%; aspect-ratio: 9/14; object-fit: cover; object-position: 50% 60%; border-radius: 200px 200px 4px 4px; background: #e2d8d3; }
+  @media (max-width: 760px) {
+    #capa { align-content: space-between; padding: 6rem 0 3rem; }
+    #capa h1 { grid-column: 1 / -1; padding: 0 6vw; }
+    #capa p { grid-column: 1 / -1; padding: 0 6vw; }
+    .foto { left: 55%; height: 62%; }
+    #capa p { color: var(--branco); }
+  }
+  @media (max-width: 760px) { #contato { grid-template-columns: 1fr; text-align: center; } }
+  .email-linha { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+  @media (max-width: 760px) { .email-linha { align-items: center; } }
+  #email { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 4vw, 2.6rem); font-style: italic; }
+  .copiar { border: 1px solid var(--vinho); background: transparent; color: var(--vinho); font: 400 .7rem 'Inter', sans-serif; letter-spacing: .2em; text-transform: uppercase; padding: .6rem 1rem; border-radius: 999px; cursor: pointer; transition: background .3s, color .3s; }
+  .copiar:hover, .copiar.ok { background: var(--vinho); color: var(--branco); }
+  /* Chama a atenção uma vez, quando o contato aparece na tela */
+  .copiar.chamar { animation: chamar 1.2s ease-in-out 2; }
+  @keyframes chamar { 0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(195,149,131,.6); } 50% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(195,149,131,0); } }
+  footer { display: flex; justify-content: center; align-items: center; gap: .6rem; padding: 2rem; font-size: .7rem; color: var(--rose); letter-spacing: .25em; text-transform: uppercase; }
+
+  /* Sombras */
+  section + section { box-shadow: inset 0 14px 22px -14px rgba(68,16,21,.22); }
+  .foto-cta, .player { box-shadow: 0 18px 45px rgba(68,16,21,.25), 0 4px 12px rgba(68,16,21,.12); }
+
+  /* Sem barra de rolagem; um indicador na capa mostra que dá pra rolar */
+  html { scrollbar-width: none; }
+  ::-webkit-scrollbar { display: none; }
+  .rolar { position: absolute; right: 6vw; bottom: 2rem; z-index: 2; display: flex; flex-direction: column; align-items: center; color: var(--branco); opacity: .55; transition: opacity .4s; }
+  .rolar:hover { opacity: 1; }
+  .rolar svg { display: block; margin-top: -6px; animation: seta 2s ease-in-out infinite; }
+  .rolar svg:nth-child(2) { animation-delay: .2s; }
+  @keyframes seta { 0%,100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(4px); } }
+  .rolar.some { opacity: 0; pointer-events: none; }
+
+  @media (max-width: 760px) {
+    header { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#capa" data-en="Home">Início</a>
+  <a href="#sobre" data-en="About">Sobre</a>
+  <a href="#videos" data-en="Videos">Vídeos</a>
+  <a href="#contato" data-en="Contact">Contato</a>
+  <span class="idioma"><button type="button" data-lang="pt" aria-label="Português"><svg viewBox="0 0 14 14"><rect width="14" height="14" fill="#229e45"/><path d="M7 2.2 12.4 7 7 11.8 1.6 7z" fill="#f8e509"/><circle cx="7" cy="7" r="2.6" fill="#2b49a3"/></svg></button><button type="button" data-lang="en" aria-label="English"><svg viewBox="0 0 14 14"><rect width="14" height="14" fill="#fff"/><g fill="#b22234"><rect y="0" width="14" height="1.1"/><rect y="2.15" width="14" height="1.1"/><rect y="4.3" width="14" height="1.1"/><rect y="6.45" width="14" height="1.1"/><rect y="8.6" width="14" height="1.1"/><rect y="10.75" width="14" height="1.1"/><rect y="12.9" width="14" height="1.1"/></g><rect width="7" height="7.5" fill="#3c3b6e"/></svg></button></span>
+</header>
+
+<section id="capa" data-header="escuro">
+  <h1>Victória<br><em>Oliveira</em></h1>
+  <img class="foto" src="foto.jpg" alt="Foto de Victória Oliveira">
+  <p>tech<br>creator<small>UGC</small></p>
+  <a class="rolar" href="#sobre" aria-label="Rolar para baixo"><svg width="18" height="10" viewBox="0 0 18 10"><path d="M1 1l8 7 8-7" fill="none" stroke="currentColor" stroke-width="1"/></svg><svg width="18" height="10" viewBox="0 0 18 10"><path d="M1 1l8 7 8-7" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
+</section>
+
+<section id="sobre" data-header="escuro">
+  <div class="rotulo" data-en="About me">Sobre mim</div>
+  <h2 data-en="Light, real, well-made content.">Conteúdo leve, real e bem feito.</h2>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+  <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Beleza, skincare, tech e lifestyle.</p>
+</section>
+
+<section id="videos" data-header="escuro">
+  <div class="rotulo" data-en="Portfolio">Portfólio</div>
+  <h2 data-en="Videos">Vídeos</h2>
+  <div class="grade" id="grade"></div>
+</section>
+
+<section id="contato" data-header="escuro">
+  <img class="foto-cta" src="foto-contato.jpg" alt="Victória Oliveira">
+  <div>
+    <div class="rotulo" data-en="Contact">Contato</div>
+    <h2 data-en="Shall we create together?">Vamos criar juntos?</h2>
+    <div class="email-linha"><span id="email">seuemail@exemplo.com</span><button class="copiar" type="button" data-en="Copy">Copiar</button></div>
+  </div>
+</section>
+
+<footer><svg width="10" height="13" viewBox="0 0 10 13" aria-hidden="true"><path d="M5 12.5S.5 7.6.5 4.8a4.5 4.5 0 0 1 9 0C9.5 7.6 5 12.5 5 12.5z" fill="none" stroke="currentColor"/><circle cx="5" cy="4.8" r="1.5" fill="currentColor"/></svg><span data-en="São Paulo, SP, Brazil">São Paulo, SP, Brasil</span></footer>
+
+<script>
+  // TODO: preencher o e-mail e os caminhos dos três primeiros vídeos
+  const EMAIL = "seuemail@exemplo.com";
+  const VIDEOS = [
+    "", // vídeo 1
+    "", // vídeo 2
+    "", // vídeo 3
+  ];
+
+  // Idioma: cada texto traduzível tem data-en; o português original fica guardado em data-pt
+  let lang = "pt";
+  try { lang = localStorage.getItem("lang") || "pt"; } catch {}
+  const t = (pt, en) => lang === "en" ? en : pt;
+  const aplicarIdioma = () => {
+    document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+    document.querySelectorAll("[data-en]").forEach(el => {
+      if (!el.dataset.pt) el.dataset.pt = el.textContent;
+      el.textContent = lang === "en" ? el.dataset.en : el.dataset.pt;
+    });
+    document.querySelectorAll(".idioma button").forEach(b => b.classList.toggle("ativo", b.dataset.lang === lang));
+  };
+  document.querySelectorAll(".idioma button").forEach(b => b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem("lang", lang); } catch {}
+    aplicarIdioma();
+  }));
+
+  document.getElementById("email").textContent = EMAIL;
+  const copiar = document.querySelector(".copiar");
+  copiar.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(EMAIL); copiar.textContent = t("Copiado ✓", "Copied ✓"); }
+    catch { copiar.textContent = t("Selecione e copie", "Select and copy"); }
+    copiar.classList.add("ok");
+    setTimeout(() => { copiar.textContent = t("Copiar", "Copy"); copiar.classList.remove("ok"); }, 2000);
+  });
+  new IntersectionObserver((e, o) => {
+    if (e[0].isIntersecting) { copiar.classList.add("chamar"); o.disconnect(); }
+  }, { threshold: .6 }).observe(copiar);
+
+  const PLAY = '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>';
+  const PAUSE = '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>';
+
+  const grade = document.getElementById("grade");
+  VIDEOS.forEach(src => {
+    const p = document.createElement("div");
+    p.className = "player";
+    if (!src) {
+      p.innerHTML = '<div class="vazio" data-en="Coming soon">Em breve</div>';
+      grade.appendChild(p);
+      return;
+    }
+    p.innerHTML = `<video src="${src}" playsinline preload="metadata"></video>
+      <div class="controles"><button class="btn" aria-label="Play">${PLAY}</button><div class="barra"><span></span></div></div>`;
+    grade.appendChild(p);
+
+    const v = p.querySelector("video"), btn = p.querySelector(".btn"),
+          barra = p.querySelector(".barra"), fill = barra.querySelector("span");
+    let timer;
+    const acordar = () => {
+      p.classList.remove("inativo");
+      clearTimeout(timer);
+      if (!v.paused) timer = setTimeout(() => p.classList.add("inativo"), 2000);
+    };
+    const alternar = () => { v.paused ? v.play() : v.pause(); };
+
+    v.addEventListener("click", alternar);
+    btn.addEventListener("click", alternar);
+    v.addEventListener("play", () => { btn.innerHTML = PAUSE; acordar(); });
+    v.addEventListener("pause", () => { btn.innerHTML = PLAY; acordar(); });
+    v.addEventListener("timeupdate", () => fill.style.width = (v.currentTime / v.duration * 100 || 0) + "%");
+    barra.addEventListener("click", e => {
+      const r = barra.getBoundingClientRect();
+      v.currentTime = (e.clientX - r.left) / r.width * v.duration;
+    });
+    p.addEventListener("mousemove", acordar);
+    p.addEventListener("touchstart", acordar, { passive: true });
+  });
+
+  aplicarIdioma();
+
+  // Cor do cabeçalho por seção: data-header="claro" deixa os links brancos, "escuro" deixa vinho
+  const header = document.querySelector("header");
+  const corHeader = () => {
+    const y = header.offsetHeight / 2;
+    for (const sec of document.querySelectorAll("section[data-header]")) {
+      const r = sec.getBoundingClientRect();
+      if (r.top <= y && r.bottom > y) { header.classList.toggle("claro", sec.dataset.header === "claro"); break; }
+    }
+  };
+  addEventListener("scroll", corHeader, { passive: true });
+  corHeader();
+
+  // Some com o indicador depois que a pessoa começa a rolar
+  const rolar = document.querySelector(".rolar");
+  addEventListener("scroll", () => rolar.classList.toggle("some", scrollY > 80), { passive: true });
+</script>
+</body>
+</html>
