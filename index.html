@@ -95,11 +95,9 @@
   .foto-cta { width: 100%; aspect-ratio: 9/14; object-fit: cover; object-position: 50% 60%; border-radius: 200px 200px 4px 4px; background: #e2d8d3; }
   .email-linha { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
   #email { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 4vw, 2.6rem); font-style: italic; }
-  .copiar { border: 1px solid var(--vinho); background: transparent; color: var(--vinho); font: 400 .7rem 'Inter', sans-serif; letter-spacing: .2em; text-transform: uppercase; padding: .6rem 1rem; border-radius: 999px; cursor: pointer; transition: background .3s, color .3s; }
-  .copiar:hover, .copiar.ok { background: var(--vinho); color: var(--branco); }
-  /* Chama a atenção uma vez, quando o contato aparece na tela */
-  .copiar.chamar { animation: chamar 1.2s ease-in-out 2; }
-  @keyframes chamar { 0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(195,149,131,.6); } 50% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(195,149,131,0); } }
+  .copiar { min-width: 9.5rem; border: 1px solid rgba(68,16,21,.3); background: transparent; color: var(--vinho); font: 400 .65rem 'Inter', sans-serif; letter-spacing: .2em; text-transform: uppercase; padding: .5rem 1rem; border-radius: 999px; cursor: pointer; opacity: .75; transition: background .3s, color .3s, border-color .3s, opacity .3s; }
+  @media (hover: hover) { .copiar:hover { opacity: 1; border-color: var(--vinho); } }
+  .copiar.ok { opacity: 1; border-color: var(--vinho); }
   footer { display: flex; justify-content: center; align-items: center; gap: .6rem; padding: 2rem; font-size: .7rem; color: var(--rose); letter-spacing: .25em; text-transform: uppercase; }
 
   /* Sombras */
@@ -234,9 +232,6 @@
     copiar.classList.add("ok");
     setTimeout(() => { copiar.textContent = t("Copiar", "Copy"); copiar.classList.remove("ok"); }, 2000);
   });
-  new IntersectionObserver((e, o) => {
-    if (e[0].isIntersecting) { copiar.classList.add("chamar"); o.disconnect(); }
-  }, { threshold: .6 }).observe(copiar);
 
   const PLAY = '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>';
   const PAUSE = '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>';
