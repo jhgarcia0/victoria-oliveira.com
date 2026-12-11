@@ -68,16 +68,7 @@
   /* Contato */
   #contato { padding: 30px max(30px, calc((100% - 1100px) / 2)); display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
   .foto-cta { width: 100%; aspect-ratio: 9/14; object-fit: cover; object-position: 50% 60%; border-radius: 200px 200px 4px 4px; background: #e2d8d3; }
-  @media (max-width: 760px) {
-    #capa { align-content: space-between; padding: 6rem 0 3rem; }
-    #capa h1 { grid-column: 1 / -1; padding: 0 6vw; }
-    #capa p { grid-column: 1 / -1; padding: 0 6vw; }
-    .foto { left: 55%; height: 62%; }
-    #capa p { color: var(--branco); }
-  }
-  @media (max-width: 760px) { #contato { grid-template-columns: 1fr; text-align: center; } }
   .email-linha { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
-  @media (max-width: 760px) { .email-linha { align-items: center; } }
   #email { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 4vw, 2.6rem); font-style: italic; }
   .copiar { border: 1px solid var(--vinho); background: transparent; color: var(--vinho); font: 400 .7rem 'Inter', sans-serif; letter-spacing: .2em; text-transform: uppercase; padding: .6rem 1rem; border-radius: 999px; cursor: pointer; transition: background .3s, color .3s; }
   .copiar:hover, .copiar.ok { background: var(--vinho); color: var(--branco); }
@@ -100,8 +91,41 @@
   @keyframes seta { 0%,100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(4px); } }
   .rolar.some { opacity: 0; pointer-events: none; }
 
-  @media (max-width: 760px) {
-    header { gap: 1rem; }
+  /* Mobile and tablet (below 900px): editorial, single column, minimal chrome */
+  @media (max-width: 899px) {
+    header { padding: 1.2rem 7vw; }
+    header a { display: none; }
+    .idioma { border-left: 0; padding-left: 0; gap: .5rem; opacity: .7; }
+    .idioma button { width: 12px; height: 12px; }
+
+    section { padding: 4.5rem 7vw; }
+    h2 { font-size: clamp(2.1rem, 8vw, 2.8rem); line-height: 1.1; margin-bottom: 1.5rem; }
+
+    /* Cover: full bleed photo, name at the bottom over a soft gradient */
+    #capa { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-height: 100vh; min-height: 100svh; padding: 0 7vw 3.5rem; background: #6c6159; }
+    .foto { inset: 0; left: 0; transform: none; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; -webkit-mask-image: none; mask-image: none; }
+    #capa::after { height: 60%; background: linear-gradient(transparent, rgba(68,16,21,.35) 45%, rgba(68,16,21,.85)); }
+    #capa p { order: 0; justify-self: auto; text-align: left; padding: 0; margin-bottom: 1rem; font-family: 'Inter', sans-serif; font-style: normal; font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; color: var(--branco); opacity: .85; }
+    #capa p br { display: none; }
+    #capa p span:nth-of-type(2) { margin-left: .4em; }
+    #capa p small { display: inline; margin: 0; font-size: inherit; }
+    #capa p small::before { content: ' \00B7 '; }
+    #capa h1 { order: 1; padding: 0; font-size: clamp(3.2rem, 15vw, 5.5rem); }
+    #capa h1 em { color: var(--rose); }
+    .rolar { display: none; }
+
+    #sobre { padding-left: 7vw; padding-right: 7vw; }
+    #sobre p { font-size: .95rem; }
+
+    /* Videos: horizontal swipe carousel that bleeds to the screen edges */
+    .grade { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(68%, 300px); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -7vw; padding: .5rem 7vw 2.5rem; scroll-padding: 0 7vw; scrollbar-width: none; }
+    .grade::-webkit-scrollbar { display: none; }
+    .player { scroll-snap-align: start; }
+
+    #contato { grid-template-columns: 1fr; gap: 2.5rem; padding: 4.5rem 7vw 3rem; text-align: center; }
+    .foto-cta { width: min(70%, 320px); justify-self: center; }
+    .email-linha { align-items: center; }
+    #email { font-size: clamp(1.4rem, 6.5vw, 2rem); word-break: break-word; }
   }
 </style>
 </head>
@@ -118,7 +142,7 @@
 <section id="capa" data-header="escuro">
   <h1>Victória<br><em>Oliveira</em></h1>
   <img class="foto" src="foto.jpeg" alt="Foto de Victória Oliveira">
-  <p>tech<br>creator<small>UGC</small></p>
+  <p><span>tech</span><br><span>creator</span><small>UGC</small></p>
   <a class="rolar" href="#sobre" aria-label="Rolar para baixo"><svg width="18" height="10" viewBox="0 0 18 10"><path d="M1 1l8 7 8-7" fill="none" stroke="currentColor" stroke-width="1"/></svg><svg width="18" height="10" viewBox="0 0 18 10"><path d="M1 1l8 7 8-7" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
 </section>
 
