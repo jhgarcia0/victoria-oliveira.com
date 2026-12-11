@@ -96,9 +96,14 @@
   .email-linha { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
   #contato h2 em { color: var(--rose); }
   #email { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 4vw, 2.6rem); font-style: italic; }
-  .copiar { min-width: 9.5rem; border: 1px solid rgba(68,16,21,.3); background: transparent; color: var(--vinho); font: 400 .65rem 'Inter', sans-serif; letter-spacing: .2em; text-transform: uppercase; padding: .5rem 1rem; border-radius: 999px; cursor: pointer; opacity: .75; transition: background .3s, color .3s, border-color .3s, opacity .3s; }
+  .copiar { display: inline-grid; overflow: hidden; border: 1px solid rgba(68,16,21,.3); background: transparent; color: var(--vinho); font: 400 .65rem 'Inter', sans-serif; letter-spacing: .2em; text-transform: uppercase; padding: .5rem 1rem; border-radius: 999px; cursor: pointer; opacity: .75; transition: background .3s, color .3s, border-color .3s, opacity .3s; }
   @media (hover: hover) { .copiar:hover { opacity: 1; border-color: var(--vinho); } }
   .copiar.ok { opacity: 1; border-color: var(--vinho); }
+  /* Both labels share one grid cell, so the button is always as wide as the longest one */
+  .copiar span { grid-area: 1 / 1; transition: transform .3s ease, opacity .3s ease; }
+  .copiar .feito { transform: translateY(110%); opacity: 0; }
+  .copiar.ok .acao { transform: translateY(-110%); opacity: 0; }
+  .copiar.ok .feito { transform: none; opacity: 1; }
   footer { display: flex; justify-content: center; align-items: center; gap: .6rem; padding: 2rem; font-size: .7rem; color: var(--rose); letter-spacing: .25em; text-transform: uppercase; }
 
   /* Sombras */
@@ -190,7 +195,7 @@
   <div>
     <div class="rotulo" data-en="Contact">Contato</div>
     <h2 data-html data-en="Shall we create &lt;em&gt;together&lt;/em&gt;?">Vamos criar <em>juntos</em>?</h2>
-    <div class="email-linha"><span id="email">contato@victoria-oliveira.com</span><button class="copiar" type="button" data-en="Copy">Copiar</button></div>
+    <div class="email-linha"><span id="email">contato@victoria-oliveira.com</span><button class="copiar" type="button"><span class="acao" data-en="Copy">Copiar</span><span class="feito" aria-live="polite" data-en="Copied ✓">Copiado ✓</span></button></div>
   </div>
 </section>
 
@@ -230,10 +235,12 @@
 
   const copiar = document.querySelector(".copiar");
   copiar.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(email()); copiar.textContent = t("Copiado ✓", "Copied ✓"); }
-    catch { copiar.textContent = t("Selecione e copie", "Select and copy"); }
+    const feito = copiar.querySelector(".feito");
+    try { await navigator.clipboard.writeText(email()); feito.textContent = t("Copiado ✓", "Copied ✓"); }
+    catch { feito.textContent = t("Selecione e copie", "Select and copy"); }
     copiar.classList.add("ok");
-    setTimeout(() => { copiar.textContent = t("Copiar", "Copy"); copiar.classList.remove("ok"); }, 2000);
+    clearTimeout(copiar.timer);
+    copiar.timer = setTimeout(() => copiar.classList.remove("ok"), 2000);
   });
 
   const PLAY = '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>';
