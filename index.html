@@ -191,7 +191,7 @@
   <div>
     <div class="rotulo" data-en="Contact">Contato</div>
     <h2 data-en="Shall we create together?">Vamos criar juntos?</h2>
-    <div class="email-linha"><span id="email">seuemail@exemplo.com</span><button class="copiar" type="button" data-en="Copy">Copiar</button></div>
+    <div class="email-linha"><span id="email">contato@victoria-oliveira.com</span><button class="copiar" type="button" data-en="Copy">Copiar</button></div>
   </div>
 </section>
 
@@ -199,7 +199,8 @@
 
 <script>
   // TODO: preencher o e-mail e os caminhos dos três primeiros vídeos
-  const EMAIL = "seuemail@exemplo.com";
+  const EMAILS = { pt: "contato@victoria-oliveira.com", en: "contact@victoria-oliveira.com" };
+  const email = () => EMAILS[lang] || EMAILS.pt;
   const VIDEOS = [
     "", // vídeo 1
     "", // vídeo 2
@@ -217,6 +218,7 @@
       el.textContent = lang === "en" ? el.dataset.en : el.dataset.pt;
     });
     document.querySelectorAll(".idioma button").forEach(b => b.classList.toggle("ativo", b.dataset.lang === lang));
+    document.getElementById("email").textContent = email();
   };
   document.querySelectorAll(".idioma button").forEach(b => b.addEventListener("click", () => {
     lang = b.dataset.lang;
@@ -225,10 +227,9 @@
 
   }));
 
-  document.getElementById("email").textContent = EMAIL;
   const copiar = document.querySelector(".copiar");
   copiar.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(EMAIL); copiar.textContent = t("Copiado ✓", "Copied ✓"); }
+    try { await navigator.clipboard.writeText(email()); copiar.textContent = t("Copiado ✓", "Copied ✓"); }
     catch { copiar.textContent = t("Selecione e copie", "Select and copy"); }
     copiar.classList.add("ok");
     setTimeout(() => { copiar.textContent = t("Copiar", "Copy"); copiar.classList.remove("ok"); }, 2000);
